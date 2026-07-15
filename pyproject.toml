@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sentinel_iac_engine"
+version = "1.0.0"
+description = "Sentinel IaC Resource Graph & Compliance Auditor"
+readme = "README.md"
+authors = [
+    { name = "M Nikhil Reddy", email = "mnikhilreddy491-collab@users.noreply.github.com" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "click>=8.1.7",
+    "colorama>=0.4.6"
+]
+
+[project.scripts]
+sentinel = "sentinel_iac_engine.cli:cli"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = "-ra -q --tb=short"
+testpaths = ["tests"]
+pythonpath = ["src"]
